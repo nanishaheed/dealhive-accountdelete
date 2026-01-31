@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Account – DealHive</title>
+
+<style>
+:root {
+    --bg-main: #000;
+    --bg-card: rgba(20,20,20,0.9);
+    --accent: #2979FF;
+    --danger: #FF5252;
+    --text-main: #EAEAEA;
+    --text-muted: #9E9E9E;
+    --border-soft: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #0a0a0a, #000 65%);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--text-main);
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.9);
+    animation: fadeUp .6s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.steps span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #444;
+}
+
+.steps span.active {
+    background: var(--accent);
+}
+
+h2 {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.info-boxes {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.info {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.info h4 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+}
+
+.info ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2979FF, #00E5FF);
+    color: #000;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #FF5252, #FF1744);
+    color: #000;
+}
+
+.step { display: none; }
+.step.active { display: block; }
+
+.success {
+    text-align: center;
+}
+
+.success svg {
+    width: 80px;
+    height: 80px;
+    margin: 20px auto;
+    stroke: #00E676;
+}
+
+@media (max-width: 480px) {
+    .container { padding: 28px; }
+    .info-boxes { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="steps">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="step1" class="step active">
+        <h2>Delete DealHive Account</h2>
+        <p>This action is permanent and cannot be undone.</p>
+
+        <div class="info-boxes">
+            <div class="info">
+                <h4>We Delete</h4>
+                <ul>
+                    <li>Account profile</li>
+                    <li>Saved product links</li>
+                    <li>Usage history</li>
+                </ul>
+            </div>
+            <div class="info">
+                <h4>We Keep</h4>
+                <ul>
+                    <li>Anonymized logs</li>
+                    <li>Legal records</li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="nextStep()">I Understand, Continue</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="step">
+        <h2>Confirm Identity</h2>
+        <p>Enter the email linked to your DealHive account.</p>
+
+        <form id="deleteForm">
+            <input type="hidden" name="_subject" value="DealHive Account Deletion Request">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <input type="text" name="name" placeholder="Full name" required>
+            <input type="email" name="email" placeholder="Registered email" required>
+            <textarea name="reason" placeholder="Reason (optional)"></textarea>
+
+            <button class="btn-danger" type="submit" id="submitBtn">
+                Permanently Delete Account
+            </button>
+        </form>
+
+        <p style="margin-top:12px; cursor:pointer;" onclick="prevStep()">Cancel</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="step success">
+        <svg fill="none" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="25" stroke-width="3"/>
+            <path d="M14 27l7 7 17-17" stroke-width="3"/>
+        </svg>
+        <h2>Request Submitted</h2>
+        <p>Your request has been sent. We will process it within 48 hours.</p>
+    </div>
+
+</div>
+
+<script>
+const step1 = document.getElementById("step1");
+const step2 = document.getElementById("step2");
+const step3 = document.getElementById("step3");
+const form = document.getElementById("deleteForm");
+const submitBtn = document.getElementById("submitBtn");
+
+function nextStep() {
+    step1.classList.remove("active");
+    step2.classList.add("active");
+}
+
+function prevStep() {
+    step2.classList.remove("active");
+    step1.classList.add("active");
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Processing…";
+
+    fetch("https://formsubmit.co/ajax/abdulshaheed0304@gmail.com", {
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(() => {
+        step2.classList.remove("active");
+        step3.classList.add("active");
+    })
+    .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Permanently Delete Account";
+        alert("Network error. Please try again.");
+    });
+});
+</script>
+
+</body>
+</html>
